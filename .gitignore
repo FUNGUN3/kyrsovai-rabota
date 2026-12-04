@@ -1,0 +1,24 @@
+# Виртуальное окружение
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Переменные окружения и секреты
+.env
+*.local
+
+# Временные файлы Word/Office
+~$*
+*.tmp
+
+# ОС и редакторы
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

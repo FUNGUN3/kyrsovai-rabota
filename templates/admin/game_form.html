@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Новая игра' if mode == 'create' else 'Редактирование' }}{% endblock %}
+{% block content %}
+<section class="page page--narrow">
+    <h1 class="page__title">{{ 'Добавить игру' if mode == 'create' else 'Редактировать игру' }}</h1>
+    <form class="form" method="post" novalidate>
+        {{ form.hidden_tag() }}
+        {% for field in [form.title, form.description, form.price, form.genre_id, form.developer, form.release_year, form.image_url] %}
+            <div class="form__group">
+                {{ field.label(class="form__label") }}
+                {{ field(class="form__input") }}
+                {% for err in field.errors %}<p class="form__error">{{ err }}</p>{% endfor %}
+            </div>
+        {% endfor %}
+        <button class="button" type="submit">Сохранить</button>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}GameStore{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=1">
+</head>
+<body>
+    <header class="header">
+        <div class="header__inner">
+            <a class="header__logo" href="{{ url_for('index') }}">🎮 GameStore</a>
+            <nav class="nav">
+                <a class="nav__link" href="{{ url_for('catalog') }}">Каталог</a>
+                <a class="nav__link" href="{{ url_for('cart_view') }}">Корзина ({{ cart|length }})</a>
+                {% if current_user %}
+                    <a class="nav__link" href="{{ url_for('profile') }}">{{ current_user.display_name }}</a>
+                    {% if current_user.role == 'admin' %}
+                        <a class="nav__link" href="{{ url_for('admin_dashboard') }}">Админка</a>
+                    {% endif %}
+                    <form method="post" action="{{ url_for('logout') }}" class="inline">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button class="nav__link nav__link--button" type="submit">Выйти</button>
+                    </form>
+                {% else %}
+                    <a class="nav__link" href="{{ url_for('login') }}">Вход</a>
+                    <a class="nav__link" href="{{ url_for('register') }}">Регистрация</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer"><p>© 2026 GameStore — курсовая работа</p></footer>
+</body>
+</html>

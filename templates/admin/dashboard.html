@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Админ-панель{% endblock %}
+{% block content %}
+<section class="page">
+    <h1 class="page__title">Админ-панель</h1>
+    <p>Игр: {{ stats.games }} · Пользователей: {{ stats.users }} · Заказов: {{ stats.orders }}</p>
+    <a class="button" href="{{ url_for('admin_game_create') }}">+ Добавить игру</a>
+
+    <table class="table">
+        <thead>
+            <tr><th>ID</th><th>Название</th><th>Жанр</th><th>Цена</th><th></th></tr>
+        </thead>
+        <tbody>
+        {% for game in games %}
+            <tr>
+                <td>{{ game.id }}</td>
+                <td>{{ game.title }}</td>
+                <td>{{ game.genre }}</td>
+                <td>{{ "%.2f"|format(game.price) }} ₽</td>
+                <td>
+                    <a class="button button--small" href="{{ url_for('admin_game_edit', game_id=game.id) }}">Изменить</a>
+                    <form method="post" action="{{ url_for('admin_game_delete', game_id=game.id) }}" class="inline"
+                          onsubmit="return confirm('Удалить игру?')">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button class="button button--danger button--small" type="submit">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}
